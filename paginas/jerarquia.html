@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <title>Jerarquía de Contenido en Maquetación Web</title>
+  <!-- Tailwind CSS CDN: Para clases utilitarias y responsividad. -->
+  <script src="https://cdn.tailwindcss.com"></script>  <!-- Configuración para modo oscuro. -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    }
+  </script>  <!-- Font Awesome: Íconos para mejor UX. -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class="bg-gray-100 text-gray-900 dark:bg-gray-900 dark:text-white transition duration-300">
+  <!-- Header responsive con colores futuristas. -->
+  <header class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-6 px-4 md:px-8">
+    <div class="container mx-auto flex justify-between items-center">
+      <div>
+        <h1 class="text-3xl md:text-4xl font-bold mb-2">Jerarquía de Contenido</h1>
+        <p class="text-lg">La correcta jerarquización del contenido es clave para una maquetación web eficiente y accesible.</p>
+      </div>
+      <!-- Botón para alternar tema. -->
+      <button id="theme-toggle" class="bg-white text-indigo-600 p-2 rounded-full hover:bg-gray-200 transition duration-300">
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Nav con íconos y hover effects. -->
+  <nav class="bg-white dark:bg-gray-700 text-gray-900 dark:text-white px-4 md:px-8 py-4 shadow-md border-b border-gray-200 dark:border-gray-600">
+    <div class="container mx-auto">
+      <ul class="flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-6">
+        <li><a href="../index.html" class="hover:text-purple-300 transition duration-300 flex items-center"><i class="fas fa-home mr-2"></i>Inicio</a></li>
+        <li><a href="estructura.html" class="hover:text-purple-300 transition duration-300 flex items-center"><i class="fas fa-sitemap mr-2"></i>Estructura Semántica</a></li>
+        <li><a href="jerarquia.html" class="hover:text-purple-300 transition duration-300 flex items-center"><i class="fas fa-list-ol mr-2"></i>Jerarquía de Contenido</a></li>
+        <li><a href="ejemplos.html" class="hover:text-purple-300 transition duration-300 flex items-center"><i class="fas fa-code mr-2"></i>Ejemplos de Código</a></li>
+        <li><a href="formulario.html" class="hover:text-purple-300 transition duration-300 flex items-center"><i class="fas fa-clipboard-list mr-2"></i>Formulario de Autoevaluación</a></li>
+        <li><a href="tabla.html" class="hover:text-purple-300 transition duration-300 flex items-center"><i class="fas fa-table mr-2"></i>Ejemplo de Tabla</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Sección con card y lista estilizada. -->
+  <section class="container mx-auto px-4 md:px-8 py-8">
+    <div class="bg-white dark:bg-gray-800 shadow-lg rounded-lg p-6 border border-indigo-200 dark:border-indigo-700">
+      <h2 class="text-2xl font-semibold mb-4 text-indigo-600 dark:text-indigo-400">Importancia de la Jerarquía de Contenido</h2>
+      <article>
+        <h2 class="text-xl font-medium mb-4">¿Qué es la Jerarquía de Contenido?</h2>
+        <p class="mb-4">
+          La jerarquía de contenido se refiere a cómo organizamos los elementos de una página de forma lógica, utilizando
+          encabezados para establecer una relación clara entre las secciones.
+        </p>
+
+        <h3 class="text-lg font-medium mb-2">¿Por qué es importante?</h3>
+        <ul class="list-disc list-inside mb-4 space-y-1">
+          <li>Facilita la lectura y navegación del usuario.</li>
+          <li>Mejora el SEO, ya que los motores de búsqueda utilizan los encabezados para indexar el contenido.</li>
+          <li>Organiza el contenido de manera lógica y accesible.</li>
+        </ul>
+
+        <h3 class="text-lg font-medium mb-2">Ejemplo de Jerarquía de Títulos</h3>
+        <p class="mb-4">El uso de títulos con una jerarquía clara es esencial:</p>
+        <pre class="bg-gray-100 dark:bg-gray-700 p-4 rounded-lg overflow-x-auto"><code>
+        &lt;h1&gt;Título Principal&lt;/h1&gt;
+        &lt;h2&gt;Subtítulo del Tema Principal&lt;/h2&gt;
+        &lt;h3&gt;Subtítulo del Subtema&lt;/h3&gt;
+      </code></pre>
+      </article>
+    </div>
+  </section>
+
+  <!-- Footer. -->
+  <footer class="bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white py-6 px-4 md:px-8">
+    <div class="container mx-auto text-center">
+      <p>&copy; 2025 Buenas Prácticas Web. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Script para alternar tema. -->
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+    const icon = themeToggle.querySelector('i');
+
+    function updateIcon() {
+      if (html.classList.contains('dark')) {
+        icon.className = 'fas fa-sun';
+      } else {
+        icon.className = 'fas fa-moon';
+      }
+    }
+
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+      html.classList.add('dark');
+    }
+
+    updateIcon();
+
+    themeToggle.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      const currentTheme = html.classList.contains('dark') ? 'dark' : 'light';
+      localStorage.setItem('theme', currentTheme);
+      updateIcon();
+    });
+  </script>
+  <script>
+    (function () {
+      const storedTheme = localStorage.getItem('theme');
+      if (storedTheme === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</body>
+
+</html>

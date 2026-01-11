@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estructura Semántica en Maquetación Web</title>
+  <!-- Implementación de Tailwind CSS: CDN incluido para clases utilitarias, permitiendo diseño responsive y componentes sin modificar el framework. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Configuración para modo oscuro. -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    }
+  </script>
+  <!-- Font Awesome para íconos: Mejora visual con íconos accesibles. -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class="bg-gray-100 text-gray-900 dark:bg-gray-900 dark:text-white transition duration-300">
+  <!-- Header con colores futuristas: Gradiente indigo-purple. -->
+  <header class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-6 px-4 md:px-8">
+    <div class="container mx-auto flex justify-between items-center">
+      <div>
+        <h1 class="text-3xl md:text-4xl font-bold mb-2">Estructura Semántica en HTML5</h1>
+        <p class="text-lg">La estructura semántica es fundamental para mejorar la accesibilidad y SEO de las páginas web.</p>
+      </div>
+      <!-- Botón para alternar tema. -->
+      <button id="theme-toggle" class="bg-white text-indigo-600 p-2 rounded-full hover:bg-gray-200 transition duration-300">
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Nav con colores futuristas. -->
+  <nav class="bg-white dark:bg-gray-700 text-gray-900 dark:text-white px-4 md:px-8 py-4 shadow-md border-b border-gray-200 dark:border-gray-600">
+    <div class="container mx-auto">
+      <ul class="flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-6">
+        <li><a href="../index.html" class="hover:text-purple-300 transition duration-300 flex items-center"><i class="fas fa-home mr-2"></i>Inicio</a></li>
+        <li><a href="estructura.html" class="hover:text-purple-300 transition duration-300 flex items-center"><i class="fas fa-sitemap mr-2"></i>Estructura Semántica</a></li>
+        <li><a href="jerarquia.html" class="hover:text-purple-300 transition duration-300 flex items-center"><i class="fas fa-list-ol mr-2"></i>Jerarquía de Contenido</a></li>
+        <li><a href="ejemplos.html" class="hover:text-purple-300 transition duration-300 flex items-center"><i class="fas fa-code mr-2"></i>Ejemplos de Código</a></li>
+        <li><a href="formulario.html" class="hover:text-purple-300 transition duration-300 flex items-center"><i class="fas fa-clipboard-list mr-2"></i>Formulario de Autoevaluación</a></li>
+        <li><a href="tabla.html" class="hover:text-purple-300 transition duration-300 flex items-center"><i class="fas fa-table mr-2"></i>Ejemplo de Tabla</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Sección con card y colores futuristas. -->
+  <section class="container mx-auto px-4 md:px-8 py-8">
+    <div class="bg-white dark:bg-gray-800 shadow-lg rounded-lg p-6 border border-indigo-200 dark:border-indigo-700">
+      <h2 class="text-2xl font-semibold mb-4 text-indigo-600 dark:text-indigo-400">Beneficios de Usar una Estructura Semántica</h2>
+      <article>
+        <h2 class="text-xl font-medium mb-4">¿Qué es la Estructura Semántica?</h2>
+        <p class="mb-4">
+          En HTML5, una estructura semántica hace uso de etiquetas que no solo afectan la presentación visual,
+          sino
+          que también le dan un significado al contenido. Esto mejora la accesibilidad y permite que los motores
+          de búsqueda comprendan mejor la página.
+        </p>
+
+        <h3 class="text-lg font-medium mb-2">Beneficios de la Estructura Semántica</h3>
+        <ul class="list-disc list-inside mb-4 space-y-1">
+          <li>Mejora la accesibilidad para usuarios con discapacidad visual.</li>
+          <li>Optimiza la indexación y el SEO de la página.</li>
+          <li>Hace que el código sea más limpio y comprensible.</li>
+        </ul>
+
+        <h3 class="text-lg font-medium mb-2">Ejemplo de Código Semántico</h3>
+        <p class="mb-4">Un ejemplo de una página con una estructura semántica adecuada:</p>
+        <!-- Código en bloque estilizado con colores futuristas. -->
+        <pre class="bg-gray-100 dark:bg-gray-700 p-4 rounded-lg overflow-x-auto"><code>
+                &lt;header&gt;
+                    &lt;h1&gt;Título de la Página&lt;/h1&gt;
+                    &lt;p&gt;Descripción de la página&lt;/p&gt;
+                &lt;/header&gt;
+
+                &lt;article&gt;
+                    &lt;h2&gt;Artículo 1&lt;/h2&gt;
+                    &lt;p&gt;Contenido del artículo&lt;/p&gt;
+                &lt;/article&gt;
+            </code></pre>
+      </article>
+    </div>
+  </section>
+
+  <!-- Footer. -->
+  <footer class="bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white py-6 px-4 md:px-8">
+    <div class="container mx-auto text-center">
+      <p>&copy; 2025 Buenas Prácticas Web. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Script para alternar tema. -->
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+    const icon = themeToggle.querySelector('i');
+
+    function updateIcon() {
+      if (html.classList.contains('dark')) {
+        icon.className = 'fas fa-sun';
+      } else {
+        icon.className = 'fas fa-moon';
+      }
+    }
+
+    // Cargar tema desde localStorage
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+      html.classList.add('dark');
+    }
+
+    updateIcon();
+
+    themeToggle.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      const currentTheme = html.classList.contains('dark') ? 'dark' : 'light';
+      localStorage.setItem('theme', currentTheme);
+      updateIcon();
+    });
+  </script>
+</body>
+
+</html>

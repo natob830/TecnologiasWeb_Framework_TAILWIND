@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buenas Prácticas en Maquetación Web</title>
+  <!-- Implementación de Tailwind CSS: Se incluye el CDN de Tailwind CSS para utilizar sus clases utilitarias sin modificar archivos del framework directamente. Esto permite un diseño responsive y componentes estilizados. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Configuración para modo oscuro: Se configura Tailwind para usar clases 'dark:' basadas en la clase en el elemento raíz. -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    }
+  </script>
+  <!-- Font Awesome para íconos: Agregado para enriquecer visualmente con íconos del framework, mejorando la accesibilidad y usabilidad. -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class="bg-gray-100 text-gray-900 dark:bg-gray-900 dark:text-white transition duration-300">
+  <!-- Header estilizado con colores futuristas: Usando gradientes y tonos vibrantes como indigo y purple para un look moderno. Incluye botón para alternar tema. -->
+  <header class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-6 px-4 md:px-8">
+    <div class="container mx-auto flex justify-between items-center">
+      <div>
+        <h1 class="text-3xl md:text-4xl font-bold mb-2">Buenas Prácticas en Maquetación Web</h1>
+        <p class="text-lg">Aprende a estructurar correctamente tus páginas web utilizando HTML5.</p>
+      </div>
+      <!-- Botón para alternar tema: Permite override manual del modo oscuro basado en el sistema. -->
+      <button id="theme-toggle" class="bg-white text-indigo-600 p-2 rounded-full hover:bg-gray-200 transition duration-300">
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Navegación responsive: Flexbox de Tailwind con colores futuristas y hover effects. -->
+  <nav class="bg-white dark:bg-gray-700 text-gray-900 dark:text-white px-4 md:px-8 py-4 shadow-md border-b border-gray-200 dark:border-gray-600">
+    <div class="container mx-auto">
+      <ul class="flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-6">
+        <li><a href="index.html" class="hover:text-purple-300 transition duration-300 flex items-center"><i class="fas fa-home mr-2"></i>Inicio</a></li>
+        <li><a href="paginas/estructura.html" class="hover:text-purple-300 transition duration-300 flex items-center"><i class="fas fa-sitemap mr-2"></i>Estructura Semántica</a></li>
+        <li><a href="paginas/jerarquia.html" class="hover:text-purple-300 transition duration-300 flex items-center"><i class="fas fa-list-ol mr-2"></i>Jerarquía de Contenido</a></li>
+        <li><a href="paginas/ejemplos.html" class="hover:text-purple-300 transition duration-300 flex items-center"><i class="fas fa-code mr-2"></i>Ejemplos de Código</a></li>
+        <li><a href="paginas/formulario.html" class="hover:text-purple-300 transition duration-300 flex items-center"><i class="fas fa-clipboard-list mr-2"></i>Formulario de Autoevaluación</a></li>
+        <li><a href="paginas/tabla.html" class="hover:text-purple-300 transition duration-300 flex items-center"><i class="fas fa-table mr-2"></i>Ejemplo de Tabla</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Sección principal: Usando grid de Tailwind para layout responsive. El article y aside se convierten en cards con colores futuristas. -->
+  <section class="container mx-auto px-4 md:px-8 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div class="lg:col-span-2">
+        <article class="bg-white dark:bg-gray-800 shadow-lg rounded-lg p-6 border border-purple-200 dark:border-purple-700">
+          <h2 class="text-2xl font-semibold mb-4 text-indigo-600 dark:text-indigo-400">¿Por qué es importante la maquetación web?</h2>
+          <p class="mb-4">
+            Una buena maquetación es esencial para una web accesible y fácil de usar. Utilizar etiquetas semánticas mejora
+            la estructura del contenido y facilita la indexación en motores de búsqueda, además de mejorar la accesibilidad
+            para personas con discapacidad.
+          </p>
+
+          <h3 class="text-xl font-medium mb-2">¿Qué son las etiquetas semánticas?</h3>
+          <p>
+            Las etiquetas semánticas son aquellas que tienen un significado claro en el contexto de la web. Algunas de las
+            más comunes incluyen: <code class="bg-gray-200 dark:bg-gray-700 px-1 rounded">&lt;header&gt;</code>, <code class="bg-gray-200 dark:bg-gray-700 px-1 rounded">&lt;footer&gt;</code>, <code class="bg-gray-200 dark:bg-gray-700 px-1 rounded">&lt;article&gt;</code>, y
+            <code class="bg-gray-200 dark:bg-gray-700 px-1 rounded">&lt;nav&gt;</code>.
+          </p>
+        </article>
+      </div>
+
+      <aside class="bg-white dark:bg-gray-800 shadow-lg rounded-lg p-6 border border-teal-200 dark:border-teal-700">
+        <h3 class="text-xl font-semibold mb-4 text-teal-600 dark:text-teal-400">Tip adicional sobre accesibilidad web</h3>
+        <p>
+          Al utilizar etiquetas semánticas, asegúrate de añadir texto alternativo (<code class="bg-gray-200 dark:bg-gray-700 px-1 rounded">alt</code>) a las imágenes. Esto
+          es fundamental para la accesibilidad y el SEO.
+        </p>
+      </aside>
+    </div>
+
+    <div class="mt-8 bg-white dark:bg-gray-800 shadow-lg rounded-lg p-6 border border-indigo-200 dark:border-indigo-700">
+      <h3 class="text-xl font-semibold mb-4">Ejemplo de una página bien estructurada</h3>
+      <p class="mb-4">A continuación se muestra un ejemplo de cómo organizar una página web con las mejores prácticas:</p>
+      <img src="imagenes/maquetacion.jpg" alt="Ejemplo de maquetación web" class="w-full max-w-2xl mx-auto rounded-lg shadow-md">
+    </div>
+  </section>
+
+  <!-- Footer estilizado: Usando colores futuristas y modo oscuro. -->
+  <footer class="bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white py-6 px-4 md:px-8">
+    <div class="container mx-auto text-center">
+      <p>&copy; 2025 Buenas Prácticas Web. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Script para alternar tema: Override manual del modo oscuro. -->
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+    const icon = themeToggle.querySelector('i');
+
+    // Función para actualizar el ícono basado en el modo actual
+    function updateIcon() {
+      if (html.classList.contains('dark')) {
+        icon.className = 'fas fa-sun'; // Modo oscuro, ícono sol para cambiar a claro
+      } else {
+        icon.className = 'fas fa-moon'; // Modo claro, ícono luna para cambiar a oscuro
+      }
+    }
+
+    // Cargar tema desde localStorage
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+      html.classList.add('dark');
+    }
+
+    // Inicializar ícono
+    updateIcon();
+
+    themeToggle.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      const currentTheme = html.classList.contains('dark') ? 'dark' : 'light';
+      localStorage.setItem('theme', currentTheme);
+      updateIcon();
+    });
+  </script>
+</body>
+
+</html>
